@@ -697,6 +697,7 @@
   "Wartungsmodus": "Maintenance mode",
   "Was für ein Gerät ist angeschlossen?": "Which device is connected?",
   "Weitere Daten": "Other data",
+  "Weitere Statuswerte": "Further status values",
   "Weiterleiten an": "Forward to",
   "Wenn Zellspannung Ladeende 0, dann wird geladen, bis die Zellspannung Ladebeginn wieder überschritten wird.": "If end-of-charge cell voltage is 0, charging continues until the start-of-charge cell voltage is exceeded again.",
   "Wenn der Strom im Batterypack größer dem Stromschwellwert ist, dann wird diese Zeit für den P-Check genommen.": "Use this plausibility-check time when battery pack current is above the current threshold.",

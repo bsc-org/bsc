@@ -217,9 +217,14 @@
               "v": "MQTT_FILTER_CLASS_ENERGY_STATS_POS",
               "l": "Kapazität/Energie/Statistik",
               "lid": 607
+            },
+            {
+              "v": "MQTT_FILTER_CLASS_AUX_STATUS_POS",
+              "l": "Weitere Statuswerte",
+              "lid": 662
             }
           ],
-          "default": "MQTT_FILTER_CLASS_ALL_DEFAULT",
+          "default": 255,
           "dt": "PARAM_DT_U32",
           "help": "valid und maintenance werden immer gesendet."
         }
@@ -289,9 +294,14 @@
               "v": "MQTT_FILTER_CLASS_ENERGY_STATS_POS",
               "l": "Kapazität/Energie/Statistik",
               "lid": 607
+            },
+            {
+              "v": "MQTT_FILTER_CLASS_AUX_STATUS_POS",
+              "l": "Weitere Statuswerte",
+              "lid": 662
             }
           ],
-          "default": "MQTT_FILTER_CLASS_ALL_DEFAULT",
+          "default": 255,
           "dt": "PARAM_DT_U32",
           "help": "valid und maintenance werden immer gesendet."
         }
