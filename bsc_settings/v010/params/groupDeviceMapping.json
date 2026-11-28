@@ -262,6 +262,31 @@
                       "$ref": "tempsensors1"
                     }
                   ],
+                  "options_source": {
+                    "mode": "labels",
+                    "index_offset": 0,
+                    "cases": [
+                      {
+                        "when": [
+                          { "param": "ID_PARAM_GROUP_TEMP32_SRC", "op": "==", "value": "GROUP_TEMP32_SOURCE_ONEWIRE" }
+                        ],
+                        "url": "/names?fields=ow",
+                        "array_path": "onewire"
+                      },
+                      {
+                        "when": [
+                          { "param": "ID_PARAM_GROUP_TEMP32_SRC", "op": ">=", "value": 0 },
+                          { "param": "ID_PARAM_GROUP_TEMP32_SRC", "op": "<", "value": "MUBER_OF_DATA_DEVICES" }
+                        ],
+                        "url": "/names?fields=dd.temp32",
+                        "query": { "dd": { "param": "ID_PARAM_GROUP_TEMP32_SRC" } },
+                        "array_path": "data_devices",
+                        "match_field": "nr",
+                        "match_param": "ID_PARAM_GROUP_TEMP32_SRC",
+                        "labels_path": "temperature32"
+                      }
+                    ]
+                  },
                   "default": 1,
                   "dt": "PARAM_DT_U32"
                 },
@@ -275,6 +300,31 @@
                       "$ref": "tempsensors2"
                     }
                   ],
+                  "options_source": {
+                    "mode": "labels",
+                    "index_offset": 32,
+                    "cases": [
+                      {
+                        "when": [
+                          { "param": "ID_PARAM_GROUP_TEMP32_SRC", "op": "==", "value": "GROUP_TEMP32_SOURCE_ONEWIRE" }
+                        ],
+                        "url": "/names?fields=ow",
+                        "array_path": "onewire"
+                      },
+                      {
+                        "when": [
+                          { "param": "ID_PARAM_GROUP_TEMP32_SRC", "op": ">=", "value": 0 },
+                          { "param": "ID_PARAM_GROUP_TEMP32_SRC", "op": "<", "value": "MUBER_OF_DATA_DEVICES" }
+                        ],
+                        "url": "/names?fields=dd.temp32",
+                        "query": { "dd": { "param": "ID_PARAM_GROUP_TEMP32_SRC" } },
+                        "array_path": "data_devices",
+                        "match_field": "nr",
+                        "match_param": "ID_PARAM_GROUP_TEMP32_SRC",
+                        "labels_path": "temperature32"
+                      }
+                    ]
+                  },
                   "default": 0,
                   "dt": "PARAM_DT_U32",
                   "visible_when": [
@@ -286,366 +336,6 @@
                   ]
                 }
               ]
-            },
-            {
-              "label": "Erweiterte Temperaturen - Namen",
-              "type": "HTML_COLLAPSIBLE",
-              "default_open": false,
-              "items": [
-                {
-                  "name": "ID_PARAM_GROUP_TEMP32_SENSOR_NAME_00",
-                  "lid": 461,
-                  "label": "Sensor 0",
-                  "type": "HTML_INPUTTEXT",
-                  "pattern": "^[^#\\+]*$",
-                  "default": "",
-                  "maxlen": 16,
-                  "flash": "1",
-                  "dt": "PARAM_DT_ST"
-                },
-                {
-                  "name": "ID_PARAM_GROUP_TEMP32_SENSOR_NAME_01",
-                  "lid": 462,
-                  "label": "Sensor 1",
-                  "type": "HTML_INPUTTEXT",
-                  "pattern": "^[^#\\+]*$",
-                  "default": "",
-                  "maxlen": 16,
-                  "flash": "1",
-                  "dt": "PARAM_DT_ST"
-                },
-                {
-                  "name": "ID_PARAM_GROUP_TEMP32_SENSOR_NAME_02",
-                  "lid": 463,
-                  "label": "Sensor 2",
-                  "type": "HTML_INPUTTEXT",
-                  "pattern": "^[^#\\+]*$",
-                  "default": "",
-                  "maxlen": 16,
-                  "flash": "1",
-                  "dt": "PARAM_DT_ST"
-                },
-                {
-                  "name": "ID_PARAM_GROUP_TEMP32_SENSOR_NAME_03",
-                  "lid": 464,
-                  "label": "Sensor 3",
-                  "type": "HTML_INPUTTEXT",
-                  "pattern": "^[^#\\+]*$",
-                  "default": "",
-                  "maxlen": 16,
-                  "flash": "1",
-                  "dt": "PARAM_DT_ST"
-                },
-                {
-                  "name": "ID_PARAM_GROUP_TEMP32_SENSOR_NAME_04",
-                  "lid": 465,
-                  "label": "Sensor 4",
-                  "type": "HTML_INPUTTEXT",
-                  "pattern": "^[^#\\+]*$",
-                  "default": "",
-                  "maxlen": 16,
-                  "flash": "1",
-                  "dt": "PARAM_DT_ST"
-                },
-                {
-                  "name": "ID_PARAM_GROUP_TEMP32_SENSOR_NAME_05",
-                  "lid": 466,
-                  "label": "Sensor 5",
-                  "type": "HTML_INPUTTEXT",
-                  "pattern": "^[^#\\+]*$",
-                  "default": "",
-                  "maxlen": 16,
-                  "flash": "1",
-                  "dt": "PARAM_DT_ST"
-                },
-                {
-                  "name": "ID_PARAM_GROUP_TEMP32_SENSOR_NAME_06",
-                  "lid": 467,
-                  "label": "Sensor 6",
-                  "type": "HTML_INPUTTEXT",
-                  "pattern": "^[^#\\+]*$",
-                  "default": "",
-                  "maxlen": 16,
-                  "flash": "1",
-                  "dt": "PARAM_DT_ST"
-                },
-                {
-                  "name": "ID_PARAM_GROUP_TEMP32_SENSOR_NAME_07",
-                  "lid": 468,
-                  "label": "Sensor 7",
-                  "type": "HTML_INPUTTEXT",
-                  "pattern": "^[^#\\+]*$",
-                  "default": "",
-                  "maxlen": 16,
-                  "flash": "1",
-                  "dt": "PARAM_DT_ST"
-                },
-                {
-                  "name": "ID_PARAM_GROUP_TEMP32_SENSOR_NAME_08",
-                  "lid": 469,
-                  "label": "Sensor 8",
-                  "type": "HTML_INPUTTEXT",
-                  "pattern": "^[^#\\+]*$",
-                  "default": "",
-                  "maxlen": 16,
-                  "flash": "1",
-                  "dt": "PARAM_DT_ST"
-                },
-                {
-                  "name": "ID_PARAM_GROUP_TEMP32_SENSOR_NAME_09",
-                  "lid": 470,
-                  "label": "Sensor 9",
-                  "type": "HTML_INPUTTEXT",
-                  "pattern": "^[^#\\+]*$",
-                  "default": "",
-                  "maxlen": 16,
-                  "flash": "1",
-                  "dt": "PARAM_DT_ST"
-                },
-                {
-                  "name": "ID_PARAM_GROUP_TEMP32_SENSOR_NAME_10",
-                  "lid": 471,
-                  "label": "Sensor 10",
-                  "type": "HTML_INPUTTEXT",
-                  "pattern": "^[^#\\+]*$",
-                  "default": "",
-                  "maxlen": 16,
-                  "flash": "1",
-                  "dt": "PARAM_DT_ST"
-                },
-                {
-                  "name": "ID_PARAM_GROUP_TEMP32_SENSOR_NAME_11",
-                  "lid": 472,
-                  "label": "Sensor 11",
-                  "type": "HTML_INPUTTEXT",
-                  "pattern": "^[^#\\+]*$",
-                  "default": "",
-                  "maxlen": 16,
-                  "flash": "1",
-                  "dt": "PARAM_DT_ST"
-                },
-                {
-                  "name": "ID_PARAM_GROUP_TEMP32_SENSOR_NAME_12",
-                  "lid": 473,
-                  "label": "Sensor 12",
-                  "type": "HTML_INPUTTEXT",
-                  "pattern": "^[^#\\+]*$",
-                  "default": "",
-                  "maxlen": 16,
-                  "flash": "1",
-                  "dt": "PARAM_DT_ST"
-                },
-                {
-                  "name": "ID_PARAM_GROUP_TEMP32_SENSOR_NAME_13",
-                  "lid": 474,
-                  "label": "Sensor 13",
-                  "type": "HTML_INPUTTEXT",
-                  "pattern": "^[^#\\+]*$",
-                  "default": "",
-                  "maxlen": 16,
-                  "flash": "1",
-                  "dt": "PARAM_DT_ST"
-                },
-                {
-                  "name": "ID_PARAM_GROUP_TEMP32_SENSOR_NAME_14",
-                  "lid": 475,
-                  "label": "Sensor 14",
-                  "type": "HTML_INPUTTEXT",
-                  "pattern": "^[^#\\+]*$",
-                  "default": "",
-                  "maxlen": 16,
-                  "flash": "1",
-                  "dt": "PARAM_DT_ST"
-                },
-                {
-                  "name": "ID_PARAM_GROUP_TEMP32_SENSOR_NAME_15",
-                  "lid": 476,
-                  "label": "Sensor 15",
-                  "type": "HTML_INPUTTEXT",
-                  "pattern": "^[^#\\+]*$",
-                  "default": "",
-                  "maxlen": 16,
-                  "flash": "1",
-                  "dt": "PARAM_DT_ST"
-                },
-                {
-                  "name": "ID_PARAM_GROUP_TEMP32_SENSOR_NAME_16",
-                  "lid": 477,
-                  "label": "Sensor 16",
-                  "type": "HTML_INPUTTEXT",
-                  "pattern": "^[^#\\+]*$",
-                  "default": "",
-                  "maxlen": 16,
-                  "flash": "1",
-                  "dt": "PARAM_DT_ST"
-                },
-                {
-                  "name": "ID_PARAM_GROUP_TEMP32_SENSOR_NAME_17",
-                  "lid": 478,
-                  "label": "Sensor 17",
-                  "type": "HTML_INPUTTEXT",
-                  "pattern": "^[^#\\+]*$",
-                  "default": "",
-                  "maxlen": 16,
-                  "flash": "1",
-                  "dt": "PARAM_DT_ST"
-                },
-                {
-                  "name": "ID_PARAM_GROUP_TEMP32_SENSOR_NAME_18",
-                  "lid": 479,
-                  "label": "Sensor 18",
-                  "type": "HTML_INPUTTEXT",
-                  "pattern": "^[^#\\+]*$",
-                  "default": "",
-                  "maxlen": 16,
-                  "flash": "1",
-                  "dt": "PARAM_DT_ST"
-                },
-                {
-                  "name": "ID_PARAM_GROUP_TEMP32_SENSOR_NAME_19",
-                  "lid": 480,
-                  "label": "Sensor 19",
-                  "type": "HTML_INPUTTEXT",
-                  "pattern": "^[^#\\+]*$",
-                  "default": "",
-                  "maxlen": 16,
-                  "flash": "1",
-                  "dt": "PARAM_DT_ST"
-                },
-                {
-                  "name": "ID_PARAM_GROUP_TEMP32_SENSOR_NAME_20",
-                  "lid": 481,
-                  "label": "Sensor 20",
-                  "type": "HTML_INPUTTEXT",
-                  "pattern": "^[^#\\+]*$",
-                  "default": "",
-                  "maxlen": 16,
-                  "flash": "1",
-                  "dt": "PARAM_DT_ST"
-                },
-                {
-                  "name": "ID_PARAM_GROUP_TEMP32_SENSOR_NAME_21",
-                  "lid": 482,
-                  "label": "Sensor 21",
-                  "type": "HTML_INPUTTEXT",
-                  "pattern": "^[^#\\+]*$",
-                  "default": "",
-                  "maxlen": 16,
-                  "flash": "1",
-                  "dt": "PARAM_DT_ST"
-                },
-                {
-                  "name": "ID_PARAM_GROUP_TEMP32_SENSOR_NAME_22",
-                  "lid": 483,
-                  "label": "Sensor 22",
-                  "type": "HTML_INPUTTEXT",
-                  "pattern": "^[^#\\+]*$",
-                  "default": "",
-                  "maxlen": 16,
-                  "flash": "1",
-                  "dt": "PARAM_DT_ST"
-                },
-                {
-                  "name": "ID_PARAM_GROUP_TEMP32_SENSOR_NAME_23",
-                  "lid": 484,
-                  "label": "Sensor 23",
-                  "type": "HTML_INPUTTEXT",
-                  "pattern": "^[^#\\+]*$",
-                  "default": "",
-                  "maxlen": 16,
-                  "flash": "1",
-                  "dt": "PARAM_DT_ST"
-                },
-                {
-                  "name": "ID_PARAM_GROUP_TEMP32_SENSOR_NAME_24",
-                  "lid": 485,
-                  "label": "Sensor 24",
-                  "type": "HTML_INPUTTEXT",
-                  "pattern": "^[^#\\+]*$",
-                  "default": "",
-                  "maxlen": 16,
-                  "flash": "1",
-                  "dt": "PARAM_DT_ST"
-                },
-                {
-                  "name": "ID_PARAM_GROUP_TEMP32_SENSOR_NAME_25",
-                  "lid": 486,
-                  "label": "Sensor 25",
-                  "type": "HTML_INPUTTEXT",
-                  "pattern": "^[^#\\+]*$",
-                  "default": "",
-                  "maxlen": 16,
-                  "flash": "1",
-                  "dt": "PARAM_DT_ST"
-                },
-                {
-                  "name": "ID_PARAM_GROUP_TEMP32_SENSOR_NAME_26",
-                  "lid": 487,
-                  "label": "Sensor 26",
-                  "type": "HTML_INPUTTEXT",
-                  "pattern": "^[^#\\+]*$",
-                  "default": "",
-                  "maxlen": 16,
-                  "flash": "1",
-                  "dt": "PARAM_DT_ST"
-                },
-                {
-                  "name": "ID_PARAM_GROUP_TEMP32_SENSOR_NAME_27",
-                  "lid": 488,
-                  "label": "Sensor 27",
-                  "type": "HTML_INPUTTEXT",
-                  "pattern": "^[^#\\+]*$",
-                  "default": "",
-                  "maxlen": 16,
-                  "flash": "1",
-                  "dt": "PARAM_DT_ST"
-                },
-                {
-                  "name": "ID_PARAM_GROUP_TEMP32_SENSOR_NAME_28",
-                  "lid": 489,
-                  "label": "Sensor 28",
-                  "type": "HTML_INPUTTEXT",
-                  "pattern": "^[^#\\+]*$",
-                  "default": "",
-                  "maxlen": 16,
-                  "flash": "1",
-                  "dt": "PARAM_DT_ST"
-                },
-                {
-                  "name": "ID_PARAM_GROUP_TEMP32_SENSOR_NAME_29",
-                  "lid": 490,
-                  "label": "Sensor 29",
-                  "type": "HTML_INPUTTEXT",
-                  "pattern": "^[^#\\+]*$",
-                  "default": "",
-                  "maxlen": 16,
-                  "flash": "1",
-                  "dt": "PARAM_DT_ST"
-                },
-                {
-                  "name": "ID_PARAM_GROUP_TEMP32_SENSOR_NAME_30",
-                  "lid": 491,
-                  "label": "Sensor 30",
-                  "type": "HTML_INPUTTEXT",
-                  "pattern": "^[^#\\+]*$",
-                  "default": "",
-                  "maxlen": 16,
-                  "flash": "1",
-                  "dt": "PARAM_DT_ST"
-                },
-                {
-                  "name": "ID_PARAM_GROUP_TEMP32_SENSOR_NAME_31",
-                  "lid": 492,
-                  "label": "Sensor 31",
-                  "type": "HTML_INPUTTEXT",
-                  "pattern": "^[^#\\+]*$",
-                  "default": "",
-                  "maxlen": 16,
-                  "flash": "1",
-                  "dt": "PARAM_DT_ST"
-                }
-              ],
-              "lid": 460
             }
           ],
           "visible_when": [

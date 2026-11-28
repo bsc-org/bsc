@@ -11,6 +11,16 @@
           "type": "HTML_OPTIONGROUP",
           "group": [
             {
+              "name": "ID_PARAM_RELAY_NAME",
+              "lid": 195,
+              "label": "Name",
+              "type": "HTML_INPUTTEXT",
+              "default": "",
+              "maxlen": 16,
+              "flash": "1",
+              "dt": "PARAM_DT_ST"
+            },
+            {
               "name": "ID_PARAM_DO_AUSLOESEVERHALTEN",
               "lid": 87,
               "label": "Ausl&#246;severhalten",

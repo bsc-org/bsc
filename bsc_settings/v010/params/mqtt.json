@@ -113,6 +113,42 @@
           "maxlen": 32,
           "default": "homeassistant",
           "dt": "PARAM_DT_ST"
+        },
+        {
+          "name": "ID_PARAM_MQTT_HA_AUTO_DISCOVERY",
+          "lid": 653,
+          "label": "Discovery automatisch aktualisieren",
+          "type": "HTML_INPUTCHECKBOX",
+          "default": 0,
+          "dt": "PARAM_DT_BO",
+          "help": "Veröffentlicht die HA-Discovery nach einem MQTT-Connect oder nach dem Speichern discovery-relevanter Einstellungen automatisch neu, wenn sich die Konfiguration geändert hat."
+        },
+        {
+          "lid": 655,
+          "label": "Status",
+          "type": "HTML_INFOBOX",
+          "ui_info_id": "ha_discovery_status",
+          "full_width": true,
+          "ui": {
+            "source": {
+              "url": "/restapi/mqtt/discovery/status",
+              "array_path": "rows",
+              "hex_field": "id"
+            },
+            "live_table": {
+              "lid": 656,
+              "title": "HA Discovery",
+              "empty_text": "Kein Status verfügbar.",
+              "max_rows": 1,
+              "columns": [
+                { "lid": 657, "key": "status", "label": "Status" },
+                { "lid": 658, "key": "auto", "label": "Automatik" },
+                { "lid": 659, "key": "config", "label": "Letzte Prüfung" },
+                { "lid": 660, "key": "result", "label": "Ergebnis" },
+                { "lid": 661, "key": "error", "label": "Fehler" }
+              ]
+            }
+          }
         }
       ]
     },
@@ -208,7 +244,7 @@
           "type": "HTML_INPUTMULTICHECK_COLLAPSIBLE",
           "options": [
             {
-              "$ref": "batteryPacks"
+              "$ref": "batteryTemperatureGroups"
             }
           ],
           "default": 0,
@@ -318,5 +354,8 @@
       "label": "HA Discovery senden",
       "action": "mqttHaDiscovery"
     }
+  ],
+  "timer": [
+    { "type": "text", "interval": 3000 }
   ]
 }

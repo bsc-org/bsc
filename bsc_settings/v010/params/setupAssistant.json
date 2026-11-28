@@ -277,6 +277,13 @@
           "id": "inverter-step-1",
           "lid": 634,
           "title": "CAN aktivieren und Protokoll auswählen",
+          "notices": [
+            {
+              "lid": 652,
+              "when": [{"field": "groups_enable", "op": "==", "value": 1}],
+              "text": "Group-Devices sind derzeit aktiviert. Beim Speichern dieser Einrichtung werden sie deaktiviert. Ihre Gruppenkonfiguration bleibt erhalten."
+            }
+          ],
           "fields": [
             {
               "key": "bms_can_enable",
@@ -300,9 +307,23 @@
               "page": "p_inverter",
               "name": "ID_PARAM_BMS_CAN_DATASOURCE_SS1",
               "group": 0,
-              "label": "Datenquelle (aktive Data-Devices)",
-              "editable": false,
+              "label": "Datenquellen (Data-Devices)",
+              "type": "multicheck",
+              "options": [{"$ref": "dataDevicesAll"}],
+              "initial_selection": "all",
+              "initial_selection_when": [{"param": "ID_PARAM_BATTERY_GROUPS_ENABLE", "op": "==", "value": 1}],
+              "empty_label": "Keine Data-Devices konfiguriert.",
+              "editable": true,
               "hidden": false
+            },
+            {
+              "key": "groups_enable",
+              "lid": 384,
+              "page": "p_groupdevice",
+              "name": "ID_PARAM_BATTERY_GROUPS_ENABLE",
+              "group": 0,
+              "label": "Group Devices aktiv",
+              "hidden": true
             }
           ],
           "calculations": [
@@ -313,9 +334,9 @@
               "force_on_load": true
             },
             {
-              "id": "calc_can_datasource_active",
-              "expr": {"op": "active_data_devices_mask"},
-              "write_to": ["can_datasource"],
+              "id": "calc_groups_disable",
+              "expr": 0,
+              "write_to": ["groups_enable"],
               "force_on_load": true
             }
           ]

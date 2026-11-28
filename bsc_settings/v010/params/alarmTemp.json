@@ -55,7 +55,7 @@
               "name": "ID_PARAM_TEMP_ALARM_TEMP_QUELLE",
               "lid": 76,
               "label": "Quelle",
-              "help": "Mögliche Sensoren:<br>Data Device/Group Device:0-5<br>Erweiterte Sensoren:0-31",
+              "help": "Mögliche Sensoren:<br>Standard-Sensoren:0-5<br>Data Device erweitert: physische Sensoren 0-31<br>Group Device erweitert: Position 0-31 in der ausgew&auml;hlten Gruppenliste",
               "type": "HTML_INPUTSELECT",
               "options": [
                 {
@@ -126,7 +126,7 @@
                   ],
                   "options": [
                     {
-                      "$ref": "batteryPacks"
+                      "$ref": "batteryTemperatureGroups"
                     }
                   ]
                 },
@@ -140,7 +140,7 @@
                   ],
                   "options": [
                     {
-                      "$ref": "batteryPacks"
+                      "$ref": "batteryTemperatureGroups"
                     }
                   ]
                 }
@@ -188,6 +188,31 @@
                   ]
                 }
               ],
+              "options_source": {
+                "mode": "labels",
+                "cases": [
+                  {
+                    "when": [{ "param": "ID_PARAM_TEMP_ALARM_TEMP_QUELLE", "op": "==", "value": 2 }],
+                    "url": "/names?fields=dd.temp32",
+                    "query": { "dd": { "param": "ID_PARAM_TEMP_ALARM_BMS_QUELLE", "bitmask": true } },
+                    "array_path": "data_devices",
+                    "match_field": "nr",
+                    "match_query": "dd",
+                    "labels_path": "temperature32",
+                    "label_prefix": "DD "
+                  },
+                  {
+                    "when": [{ "param": "ID_PARAM_TEMP_ALARM_TEMP_QUELLE", "op": "==", "value": 4 }],
+                    "url": "/names?fields=pd.temp32",
+                    "query": { "pd": { "param": "ID_PARAM_TEMP_ALARM_BMS_QUELLE", "bitmask": true } },
+                    "array_path": "group_devices",
+                    "match_field": "nr",
+                    "match_query": "pd",
+                    "labels_path": "temperature32",
+                    "label_prefix": "GD "
+                  }
+                ]
+              },
               "default": 0,
               "dt": "PARAM_DT_U32"
             },
@@ -231,10 +256,40 @@
               "name": "ID_PARAM_TEMP_ALARM_SENSOR_VERGLEICH",
               "lid": 81,
               "label": "Referenzsensor",
-              "type": "HTML_INPUTNUMBER",
+              "type": "HTML_INPUTSELECT",
+              "options": [{ "$ref": "tempsensors1" }],
+              "options_cases": [
+                {
+                  "when": [{ "param": "ID_PARAM_TEMP_ALARM_TEMP_QUELLE", "op": "in", "value": [1, 3] }],
+                  "options": [{ "$ref": "tempsensorsBms" }]
+                }
+              ],
+              "options_source": {
+                "mode": "labels",
+                "cases": [
+                  {
+                    "when": [{ "param": "ID_PARAM_TEMP_ALARM_TEMP_QUELLE", "op": "==", "value": 2 }],
+                    "url": "/names?fields=dd.temp32",
+                    "query": { "dd": { "param": "ID_PARAM_TEMP_ALARM_BMS_QUELLE", "bitmask": true } },
+                    "array_path": "data_devices",
+                    "match_field": "nr",
+                    "match_query": "dd",
+                    "labels_path": "temperature32",
+                    "label_prefix": "DD "
+                  },
+                  {
+                    "when": [{ "param": "ID_PARAM_TEMP_ALARM_TEMP_QUELLE", "op": "==", "value": 4 }],
+                    "url": "/names?fields=pd.temp32",
+                    "query": { "pd": { "param": "ID_PARAM_TEMP_ALARM_BMS_QUELLE", "bitmask": true } },
+                    "array_path": "group_devices",
+                    "match_field": "nr",
+                    "match_query": "pd",
+                    "labels_path": "temperature32",
+                    "label_prefix": "GD "
+                  }
+                ]
+              },
               "default": "",
-              "min": 0,
-              "max": 255,
               "dt": "PARAM_DT_U8"
             },
             {

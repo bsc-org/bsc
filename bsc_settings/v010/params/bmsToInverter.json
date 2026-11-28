@@ -671,7 +671,7 @@
               ],
               "options": [
                 { "v": 255, "lid": 263, "l": "nicht belegt" },
-                { "$ref": "batteryPacks" }
+                { "$ref": "batteryTemperatureGroups" }
               ]
             }
           ],
@@ -688,7 +688,11 @@
             {
               "v": "OPTION_INVERTER_BATT_TEMP_SENSOR_SOURCE_DATA",
               "lid": 390,
-              "l": "Data-Device Sensoren"
+              "l": "Data-Device Sensoren",
+              "hidden_when": [
+                { "param": "ID_PARAM_BATTERY_GROUPS_ENABLE", "group": 0, "op": "==", "value": 1 },
+                { "param": "ID_PARAM_GROUP_MASTER_DEV", "group": { "param": "ID_PARAM_INVERTER_BATT_TEMP_QUELLE" }, "op": "==", "value": 255 }
+              ]
             },
             {
               "v": "OPTION_INVERTER_BATT_TEMP_SENSOR_SOURCE_EXTENDED",
@@ -706,12 +710,48 @@
           "name": "ID_PARAM_INVERTER_BATT_TEMP_SENSOR",
           "lid": 136,
           "label": "Sensornummer",
-          "type": "HTML_INPUTNUMBER",
+          "type": "HTML_INPUTSELECT",
+          "options": [{ "$ref": "tempsensorsBms" }],
+          "options_cases": [
+            {
+              "when": [{ "param": "ID_PARAM_INVERTER_BATT_TEMP_SENSOR_SOURCE", "op": "==", "value": "OPTION_INVERTER_BATT_TEMP_SENSOR_SOURCE_EXTENDED" }],
+              "options": [{ "$ref": "tempsensors1" }]
+            }
+          ],
+          "options_source": {
+            "mode": "labels",
+            "cases": [
+              {
+                "when": [
+                  { "param": "ID_PARAM_INVERTER_BATT_TEMP_SENSOR_SOURCE", "op": "==", "value": "OPTION_INVERTER_BATT_TEMP_SENSOR_SOURCE_EXTENDED" },
+                  { "param": "ID_PARAM_BATTERY_GROUPS_ENABLE", "group": 0, "op": "==", "value": 1 },
+                  { "param": "ID_PARAM_INVERTER_BATT_TEMP_QUELLE", "op": "<", "value": "BMS_GROUP_DEVICES" }
+                ],
+                "url": "/names?fields=pd.temp32",
+                "query": { "pd": { "param": "ID_PARAM_INVERTER_BATT_TEMP_QUELLE" } },
+                "array_path": "group_devices",
+                "match_field": "nr",
+                "match_query": "pd",
+                "labels_path": "temperature32"
+              },
+              {
+                "when": [
+                  { "param": "ID_PARAM_INVERTER_BATT_TEMP_SENSOR_SOURCE", "op": "==", "value": "OPTION_INVERTER_BATT_TEMP_SENSOR_SOURCE_EXTENDED" },
+                  { "param": "ID_PARAM_BATTERY_GROUPS_ENABLE", "group": 0, "op": "==", "value": 0 },
+                  { "param": "ID_PARAM_INVERTER_BATT_TEMP_QUELLE", "op": "<", "value": "MUBER_OF_DATA_DEVICES" }
+                ],
+                "url": "/names?fields=dd.temp32",
+                "query": { "dd": { "param": "ID_PARAM_INVERTER_BATT_TEMP_QUELLE" } },
+                "array_path": "data_devices",
+                "match_field": "nr",
+                "match_query": "dd",
+                "labels_path": "temperature32"
+              }
+            ]
+          },
           "default": "0",
-          "min": 0,
-          "max": 31,
           "dt": "PARAM_DT_U8",
-          "help": "Data-Device Sensoren: 0-5<br>Erweiterte Sensoren: 0-31"
+          "help": "Standard-Sensoren: 0-5<br>Data Device erweitert: physische Sensoren 0-31<br>Group Device erweitert: Position 0-31 in der ausgew&auml;hlten Gruppenliste"
         }
       ],
       "section_id": "UI_SECT_BMSTOINVERTER_BATTERIETEMPERATUR"

@@ -115,9 +115,13 @@
               "type": "HTML_INPUTMULTICHECK_COLLAPSIBLE",
               "options": [
                 {
-                  "$ref": "batteryPacks"
+                  "$ref": "dataDevicesAll"
                 }
               ],
+              "options_cases": [{
+                "when": [{ "param": "ID_PARAM_BATTERY_GROUPS_ENABLE", "group": 0, "op": "==", "value": 1 }],
+                "options": [{ "$ref": "batteryPacks" }]
+              }],
               "default": 0,
               "dt": "PARAM_DT_U32"
             },
@@ -131,6 +135,27 @@
                   "$ref": "tempsensors1"
                 }
               ],
+              "options_source": {
+                "mode": "labels",
+                "cases": [
+                  {
+                    "when": [{ "param": "ID_PARAM_BATTERY_GROUPS_ENABLE", "group": 0, "op": "==", "value": 1 }],
+                    "url": "/names?fields=pd.temp32",
+                    "query": { "pd": { "param": "ID_PARAM_INVERTER_ENTLADESTROM_TEMPERATUR_TEMP32_SOURCES", "bitmask": true } },
+                    "array_path": "group_devices",
+                    "match_field": "nr", "match_query": "pd",
+                    "labels_path": "temperature32", "label_prefix": "GD "
+                  },
+                  {
+                    "when": [{ "param": "ID_PARAM_BATTERY_GROUPS_ENABLE", "group": 0, "op": "==", "value": 0 }],
+                    "url": "/names?fields=dd.temp32",
+                    "query": { "dd": { "param": "ID_PARAM_INVERTER_ENTLADESTROM_TEMPERATUR_TEMP32_SOURCES", "bitmask": true } },
+                    "array_path": "data_devices",
+                    "match_field": "nr", "match_query": "dd",
+                    "labels_path": "temperature32", "label_prefix": "DD "
+                  }
+                ]
+              },
               "default": 0,
               "dt": "PARAM_DT_U32"
             },
@@ -195,9 +220,13 @@
           "type": "HTML_INPUTMULTICHECK_COLLAPSIBLE",
           "options": [
             {
-              "$ref": "batteryPacks"
+              "$ref": "dataDevicesAll"
             }
           ],
+          "options_cases": [{
+            "when": [{ "param": "ID_PARAM_BATTERY_GROUPS_ENABLE", "group": 0, "op": "==", "value": 1 }],
+            "options": [{ "$ref": "batteryPacks" }]
+          }],
           "default": 0,
           "dt": "PARAM_DT_U32"
         },
@@ -211,6 +240,27 @@
               "$ref": "tempsensors1"
             }
           ],
+          "options_source": {
+            "mode": "labels",
+            "cases": [
+              {
+                "when": [{ "param": "ID_PARAM_BATTERY_GROUPS_ENABLE", "group": 0, "op": "==", "value": 1 }],
+                "url": "/names?fields=pd.temp32",
+                "query": { "pd": { "param": "ID_PARAM_INVERTER_ENTLADESTROM_TEMPERATUR_PROFILE_TEMP32_SOURCES", "bitmask": true } },
+                "array_path": "group_devices",
+                "match_field": "nr", "match_query": "pd",
+                "labels_path": "temperature32", "label_prefix": "GD "
+              },
+              {
+                "when": [{ "param": "ID_PARAM_BATTERY_GROUPS_ENABLE", "group": 0, "op": "==", "value": 0 }],
+                "url": "/names?fields=dd.temp32",
+                "query": { "dd": { "param": "ID_PARAM_INVERTER_ENTLADESTROM_TEMPERATUR_PROFILE_TEMP32_SOURCES", "bitmask": true } },
+                "array_path": "data_devices",
+                "match_field": "nr", "match_query": "dd",
+                "labels_path": "temperature32", "label_prefix": "DD "
+              }
+            ]
+          },
           "default": 0,
           "dt": "PARAM_DT_U32"
         },

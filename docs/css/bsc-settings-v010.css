@@ -1,6 +1,6 @@
 /* bsc-settings-v010.css
- * Generiert von scripts/sync_bsc_settings.py am 2026-10-17 18:07:15 UTC
- * Quelle: WebApp-Stylesheet
+ * Generiert von scripts/sync_bsc_settings.py am 2026-11-28 13:00:39 UTC
+ * Quelle: /home/tobias/Dokumente/Projekte_BSC/bsc-workspace/components/bsc_firmware_webapp/css/style.css
  * Enthaelt das CSS-Subset der WebApp fuer die Settings-Darstellung,
  * gescoped unter .bsc-settings-v010 (Dark-Mode: html.dark .bsc-settings-v010).
  * Nicht von Hand editieren.
@@ -387,7 +387,7 @@ html.dark .bsc-settings-v010 .settings-row-warning{color: #fca5a5;}
 
 .bsc-settings-v010 .settings-row-grid .profile-slot.profile-slot-row .selected-summary{display: flex; flex-wrap: wrap; gap: 4px;}
 
-.bsc-settings-v010 .settings-row-grid .profile-slot.profile-slot-row .collapsible-content label span{white-space: normal; overflow-wrap: anywhere;}
+.bsc-settings-v010 .settings-row-grid .profile-slot.profile-slot-row .collapsible-content label span{white-space: normal; overflow-wrap: break-word;}
 
 @media (max-width: 700px){.bsc-settings-v010 .profile-pair{grid-template-columns: 1fr;}}
 
@@ -428,6 +428,7 @@ html.dark .bsc-settings-v010 .settings-row-warning{color: #fca5a5;}
 
 .bsc-settings-v010 .lbl-toggle::before{content: "";
   display:inline-block;
+  flex-shrink: 0;
   width:0; height:0;
   border-top:6px solid transparent;
   border-bottom:6px solid transparent;
@@ -454,9 +455,13 @@ html.dark .bsc-settings-v010 .settings-row-warning{color: #fca5a5;}
   width: 100%;}
 
 .bsc-settings-v010 .lbl-toggle .selected-summary .tag{display: inline-block;
-  white-space: normal;
-  overflow-wrap: anywhere;
-  word-break: break-word;
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
   margin: 2px 0;
   padding: 4px 8px;
   border-radius: 999px;
@@ -465,19 +470,32 @@ html.dark .bsc-settings-v010 .settings-row-warning{color: #fca5a5;}
   font-size: 0.85em;
   vertical-align: middle;}
 
-.bsc-settings-v010 .collapsible-content{max-height: 0; overflow: hidden; transition: max-height .25s ease-in-out;}
+.bsc-settings-v010 .collapsible-content{display: none;}
 
-.bsc-settings-v010 input.toggle:checked + .lbl-toggle + .collapsible-content{max-height: 100vh;}
+.bsc-settings-v010 input.toggle:checked + .lbl-toggle + .collapsible-content{display: block;
+  box-sizing: border-box;
+  width: var(--multicheck-width, 100%);
+  margin-left: var(--multicheck-offset, 0px);
+  margin-top: var(--multicheck-gap, 8px);
+  max-height: min(480px, 65vh);
+  overflow: auto;
+  border-top: 1px solid var(--surface-border);
+  padding: 6px 8px;}
 
 .bsc-settings-v010 .collapsible-content .content-inner fieldset{margin:0; padding:0; border:0;}
 
 .bsc-settings-v010 .collapsible-content .content-inner label{display: flex;
   gap: 8px;
-  align-items: center;
+  align-items: flex-start;
   cursor: pointer;
   margin: 6px 0;}
 
-.bsc-settings-v010 .collapsible-content .content-inner input[type="checkbox"]{width: 16px; height: 16px; margin: 0;}
+.bsc-settings-v010 .collapsible-content .content-inner input[type="checkbox"]{flex: 0 0 16px; width: 16px; height: 16px; margin: 2px 0 0;}
+
+.bsc-settings-v010 .collapsible-content .content-inner label > span{min-width: 0;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: normal;}
 
 /* --- Ergaenzungsregeln (Abweichungen vom WebApp-Subset) --- */
 /* Untere Rahmenlinie der Sektionskarten: die WebApp-Regeln
