@@ -86,7 +86,7 @@ label: Data Devices
 
 - **Data Devices senden** – Schaltet die Veröffentlichung der Data-Device-Daten ein oder aus (Standard: ein).
 - **Data Devices Auswahl** – Auswahl der Data-Devices, deren Daten gesendet werden.
-- **Datenklassen** – Auswahl der Datenklassen, die gesendet werden. Standardmäßig werden alle 7 Klassen gesendet:
+- **Datenklassen** – Auswahl der Datenklassen, die gesendet werden. Standardmäßig werden alle 8 Klassen gesendet:
     - Gesamtspannung/Strom, SoC, FET-State
     - Zellspannungen
     - Restliche Zelldaten
@@ -94,8 +94,24 @@ label: Data Devices
     - Errors, Warnings
     - Temperaturen
     - Kapazität/Energie/Statistik
+    - Weitere Statuswerte
 
 Die Topics `valid` und `maintenance` werden unabhängig von der Auswahl immer gesendet.
+
+**Inhalte der Datenklassen**
+
+Die Klassen gelten für Data Devices und Group Devices. Bei Group Devices werden nur die Werte veröffentlicht, die für die jeweilige Gruppe verfügbar sind. `<n>` steht für den jeweiligen Zellen-, Sensor- oder Kanalindex.
+
+| Datenklasse | Enthaltene MQTT-Topics |
+|---|---|
+| Gesamtspannung/Strom, SoC, FET-State | `totalVoltage`, `totalCurrent`, `SoC`, `stateCharge`, `stateDischarge` |
+| Zellspannungen | `cellVoltage/<n>` |
+| Restliche Zelldaten | `cellVoltageMax`, `maxCell`, `cellVoltageMin`, `minCell`, `maxCellDifferenceVoltage`, `cellResistance/<n>` |
+| Balancerdaten (inkl. Balance-Status) | `balancingActive`, `balancingCurrent`, `BalanceStatus` |
+| Errors, Warnings | `errors`, `warnings` |
+| Temperaturen | `temperature/<n>`, `temperature32/<n>` |
+| Kapazität/Energie/Statistik | `BalanceCapacity`, `FullCapacity`, `Cycle`, `CycleCapacity`, `ChargedEnergy`, `DischargedEnergy`, `power`, `timeToGo`, `totalVoltMin`, `totalVoltMax`, `timeSinceFull`, `SocSyncCount`, `totalVoltMinCount`, `totalVoltMaxCount`, `amountDchEnergy`, `amountChEnergy` |
+| Weitere Statuswerte | `heating`, `heatingCurrent` (aktuell nur JK Inverter BMS); weitere Zusatzwerte können folgen |
 
 ### Group Devices
 
