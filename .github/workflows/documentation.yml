@@ -26,6 +26,7 @@ jobs:
             docs
             hooks
             bsc_settings
+            scripts
             tests
 
       - name: Set up Python runtime
@@ -49,6 +50,9 @@ jobs:
 
       - name: Install Python dependencies
         run: pip install -r requirements.txt
+
+      - name: Check settings translation markers
+        run: python scripts/sync_settings_locales.py --check
 
       - name: Build documentation
         env:

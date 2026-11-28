@@ -595,15 +595,28 @@ def extract_css(webapp_path, version, version_dir):
 # ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
+def default_repo_path(preferred_name, fallback_name):
+    """Bevorzugt das Insider-Repo, faellt auf das oeffentliche Repo zurueck."""
+    preferred = REPO_ROOT.parent / preferred_name
+    fallback = REPO_ROOT.parent / fallback_name
+    if not preferred.exists() and fallback.exists():
+        return fallback
+    return preferred
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(
         description="Sync der BSC-Settings-Daten und des WebApp-CSS in die Doku")
     parser.add_argument("--version", required=True,
                         help="Zielversion, z.B. v010 (Pflicht)")
-    parser.add_argument("--firmware-path", default=str(REPO_ROOT.parent / "bsc_fw_insider"),
-                        help="Pfad zur Firmware (Default: ../bsc_fw_insider)")
-    parser.add_argument("--webapp-path", default=str(REPO_ROOT.parent / "bsc_fw_insider_webapp"),
-                        help="Pfad zur WebApp (Default: ../bsc_fw_insider_webapp)")
+    parser.add_argument("--firmware-path",
+                        default=str(default_repo_path("bsc_fw_insider", "bsc_firmware")),
+                        help="Pfad zur Firmware (Default: ../bsc_fw_insider, "
+                             "Fallback: ../bsc_firmware)")
+    parser.add_argument("--webapp-path",
+                        default=str(default_repo_path("bsc_fw_insider_webapp", "bsc_firmware_webapp")),
+                        help="Pfad zur WebApp (Default: ../bsc_fw_insider_webapp, "
+                             "Fallback: ../bsc_firmware_webapp)")
     args = parser.parse_args(argv)
 
     version = args.version
