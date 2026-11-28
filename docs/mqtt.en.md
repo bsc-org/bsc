@@ -81,9 +81,24 @@ label: Data Devices
 
 - **Send Data Devices:** Enabled by default.
 - **Data Devices selection:** Devices to publish.
-- **Data classes:** All **7** enabled by default: total voltage/current, SoC and FET state; cell voltages; other cell data; balancing data/status; errors/warnings; temperatures; capacity/energy/statistics.
+- **Data classes:** All **8** enabled by default: total voltage/current, SoC and FET state; cell voltages; other cell data; balancing data/status; errors/warnings; temperatures; capacity/energy/statistics; further status values.
 
 The `valid` and `maintenance` topics are **always published**, regardless of class selection.
+
+**Contents of the data classes**
+
+The table lists the possible topics per class. Not every BMS or device type provides all of these values; what is actually published depends on the device capabilities. For example, `cellResistance` is provided only by the JK Inverter BMS, and `temperature32` appears only on devices with extended temperature sensors. For Group Devices, only the values available for the respective group are published. `<n>` is the respective cell, sensor, or channel index.
+
+| Data class | Included MQTT topics |
+|---|---|
+| Total voltage/current, SoC, FET state | `totalVoltage`, `totalCurrent`, `SoC`, `stateCharge`, `stateDischarge` |
+| Cell voltages | `cellVoltage/<n>` |
+| Other cell data | `cellVoltageMax`, `maxCell`, `cellVoltageMin`, `minCell`, `maxCellDifferenceVoltage`, `cellResistance/<n>` |
+| Balancing data (including balancing status) | `balancingActive`, `balancingCurrent`, `BalanceStatus` |
+| Errors, Warnings | `errors`, `warnings` |
+| Temperatures | `temperature/<n>`, `temperature32/<n>` |
+| Capacity/energy/statistics | `BalanceCapacity`, `FullCapacity`, `Cycle`, `CycleCapacity`, `ChargedEnergy`, `DischargedEnergy`, `power`, `timeToGo`, `totalVoltMin`, `totalVoltMax`, `timeSinceFull`, `SocSyncCount`, `totalVoltMinCount`, `totalVoltMaxCount`, `amountDchEnergy`, `amountChEnergy` |
+| Further status values | `heating`, `heatingCurrent` (currently JK Inverter BMS only) |
 
 ### Group Devices {#group-devices}
 
