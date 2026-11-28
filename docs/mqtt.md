@@ -41,8 +41,32 @@ profile: off
 label: Home Assistant
 ```
 
-- **Home Assistant Discovery Prefix** – Discovery-Topic-Präfix, unter dem Home Assistant die Discovery-Nachrichten erwartet (Standard: `homeassistant`).
-- Über den Button **HA Discovery senden** werden die Discovery-Nachrichten an Home Assistant gesendet.
+### Einstellungen
+
+- **Home Assistant Discovery Prefix** – Discovery-Topic-Präfix, unter dem Home Assistant die Discovery-Nachrichten erwartet (Standard: `homeassistant`). Er muss mit dem in Home Assistant konfigurierten Discovery-Prefix übereinstimmen.
+- **Discovery automatisch aktualisieren** – Ist die Option aktiviert, prüft der BSC nach dem Verbinden mit dem MQTT-Broker und nach dem Speichern discovery-relevanter Einstellungen, ob sich die Discovery-Konfiguration geändert hat. Nur bei einer Änderung werden die Discovery-Nachrichten automatisch neu veröffentlicht. Die Option ist standardmäßig **aus**; dann werden keine automatischen Aktualisierungen ausgelöst.
+
+### Erzeugte Entities
+
+Die Discovery berücksichtigt die MQTT-Filter: Für Werte und Geräte, die über **Data Devices**, **Group Devices** oder **Weitere Daten** nicht freigegeben sind, werden keine Entities angelegt. Nicht mehr benötigte Entities werden beim nächsten erfolgreichen Lauf entfernt. Die Entity-Liste hängt außerdem von den erkannten Gerätefähigkeiten, der konfigurierten Zellzahl und den gemeldeten Temperatursensoren ab.
+
+Die Entities werden dem BSC-Gerät in Home Assistant zugeordnet; der Gerätename stammt aus **MQTT Device Name**. Als Availability-Topic wird `{MQTT Topic Name}/status` mit `online`/`offline` verwendet.
+
+### Status-Tabelle
+
+In der Weboberfläche zeigt eine Status-Tabelle den letzten Stand der Auto-Discovery:
+
+| Spalte | Bedeutung |
+|---|---|
+| **Status** | Zustand des letzten Laufs: `Idle`, `Running`, `Complete` oder `Failed`. |
+| **Automatik** | Ob die automatische Aktualisierung aktiviert ist: `on` oder `off`. |
+| **Letzte Prüfung** | Ergebnis der letzten Konfigurationsprüfung: `current`, `outdated` oder `unknown`, ergänzt um das Alter. Ein Alter über 30 Tagen wird als `>30 T` dargestellt. |
+| **Ergebnis** | Anzahl der veröffentlichten, gelöschten und fehlgeschlagenen Entities des letzten Laufs. |
+| **Fehler** | Fehlermeldung des letzten Laufs oder `-`, wenn kein Fehler vorliegt. |
+
+### Manuelles Senden
+
+Über den Button **HA Discovery senden** werden die Discovery-Nachrichten bei bestehender MQTT-Verbindung manuell an Home Assistant gesendet. Der Button funktioniert unabhängig von der Option **Discovery automatisch aktualisieren**.
 
 !!! note "Hinweis"
     Der unten beschriebene manuelle YAML-Weg bleibt gültig und kann z. B. für Sonderfälle oder individuelle Anpassungen genutzt werden. Für die Standard-Anbindung wird die eingebaute Auto-Discovery empfohlen.

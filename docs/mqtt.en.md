@@ -27,7 +27,7 @@ vTriggers are not initially visible in tools such as MQTT Explorer; they appear 
 
 ## Home Assistant Auto-Discovery {#home-assistant-auto-discovery}
 
-Built-in auto-discovery creates Home Assistant entities for known values at the press of a button, avoiding manual YAML maintenance.
+The BSC includes **built-in Home Assistant auto-discovery**: at the press of a button, it creates entities for known values in Home Assistant automatically, so manual YAML maintenance is no longer necessary.
 
 ```bsc-settings
 version: v010
@@ -36,8 +36,32 @@ profile: off
 label: Home Assistant
 ```
 
-- **Home Assistant Discovery Prefix:** Discovery topic prefix, default `homeassistant`.
-- **Send HA Discovery:** Publishes discovery messages.
+### Settings {#einstellungen}
+
+- **Home Assistant Discovery Prefix:** Discovery topic prefix used by Home Assistant, default `homeassistant`. It must match the discovery prefix configured in Home Assistant.
+- **Update discovery automatically:** If enabled, the BSC checks after connecting to the MQTT broker and after saving discovery-relevant settings whether the discovery configuration has changed. The discovery messages are republished automatically only when it has changed. The option is disabled by default; no automatic updates are triggered then.
+
+### Generated entities {#erzeugte-entities}
+
+Discovery respects the MQTT filters: No entities are created for values and devices that are not enabled via **Data Devices**, **Group Devices**, or **Other data**. Entities that are no longer required are removed on the next successful run. The entity list also depends on the detected device capabilities, the configured cell count, and the reported temperature sensors.
+
+The entities are assigned to the BSC device in Home Assistant; the device name comes from **MQTT Device Name**. The availability topic is `{MQTT Topic Name}/status` with `online`/`offline`.
+
+### Status table {#status-tabelle}
+
+The status table in the web interface shows the latest state of auto-discovery:
+
+| Column | Meaning |
+|---|---|
+| **Status** | State of the last run: `Idle`, `Running`, `Complete`, or `Failed`. |
+| **Automatic** | Whether automatic updating is enabled: `on` or `off`. |
+| **Last check** | Result of the last configuration check: `current`, `outdated`, or `unknown`, plus the age. An age above 30 days is shown as `>30 T`. |
+| **Result** | Number of published, deleted, and failed entities from the last run. |
+| **Error** | Error message from the last run, or `-` if no error occurred. |
+
+### Manual publishing {#manuelles-senden}
+
+The **Send HA Discovery** button publishes the discovery messages manually to Home Assistant while an MQTT connection exists. The button works regardless of the **Update discovery automatically** option.
 
 !!! note "Manual Setup Remains Available"
     The YAML method below remains useful for special cases and customisations. Built-in discovery is recommended for standard integration.
