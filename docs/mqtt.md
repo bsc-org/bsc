@@ -100,7 +100,7 @@ Die Topics `valid` und `maintenance` werden unabhängig von der Auswahl immer ge
 
 **Inhalte der Datenklassen**
 
-Die Klassen gelten für Data Devices und Group Devices. Bei Group Devices werden nur die Werte veröffentlicht, die für die jeweilige Gruppe verfügbar sind. `<n>` steht für den jeweiligen Zellen-, Sensor- oder Kanalindex.
+Die Tabelle zeigt die möglichen Topics je Klasse. Nicht jedes BMS bzw. jeder Gerätetyp liefert alle diese Werte; was tatsächlich gesendet wird, hängt von den Gerätefähigkeiten ab. Zum Beispiel liefert `cellResistance` nur das JK Inverter BMS, und `temperature32` erscheint nur bei Geräten mit erweiterten Temperatursensoren. Bei Group Devices werden nur die Werte veröffentlicht, die für die jeweilige Gruppe verfügbar sind. `<n>` steht für den jeweiligen Zellen-, Sensor- oder Kanalindex.
 
 | Datenklasse | Enthaltene MQTT-Topics |
 |---|---|
@@ -111,7 +111,7 @@ Die Klassen gelten für Data Devices und Group Devices. Bei Group Devices werden
 | Errors, Warnings | `errors`, `warnings` |
 | Temperaturen | `temperature/<n>`, `temperature32/<n>` |
 | Kapazität/Energie/Statistik | `BalanceCapacity`, `FullCapacity`, `Cycle`, `CycleCapacity`, `ChargedEnergy`, `DischargedEnergy`, `power`, `timeToGo`, `totalVoltMin`, `totalVoltMax`, `timeSinceFull`, `SocSyncCount`, `totalVoltMinCount`, `totalVoltMaxCount`, `amountDchEnergy`, `amountChEnergy` |
-| Weitere Statuswerte | `heating`, `heatingCurrent` (aktuell nur JK Inverter BMS); weitere Zusatzwerte können folgen |
+| Weitere Statuswerte | `heating`, `heatingCurrent` (aktuell nur JK Inverter BMS) |
 
 ### Group Devices
 
