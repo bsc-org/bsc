@@ -32,7 +32,7 @@
 - `bsc-settings`-Blöcke und ihre Selektoren exakt übernehmen.
 - Neue oder geänderte Seiten benötigen eine englische Gegenstelle, sonst
   bricht der Build ab.
-- Weitere Konventionen stehen in `README.md`.
+- Weitere Konventionen stehen in `DEVELOPMENT.md`.
 
 ## Englischer Settings-Katalog
 
