@@ -179,7 +179,7 @@ Die Verbindung muss mit Einzeladern hergestellt werden.
 
 ### Sylcin
 
-Der Anschluss mehrerer Akkus über **Serial 2** des BSC ist möglich.
+#### Adressierung
 
 **Einzelnes BMS**
 
@@ -196,6 +196,8 @@ Die DIP-Schalter am BMS fortlaufend aufwärts einstellen und im BSC die passende
 | 3. BMS | `11000` | `4` |
 
 Für weitere BMS das Schema entsprechend fortsetzen.
+
+#### Anschluss und Verkabelung
 
 * Den BSC mit dem **RS485-1**-Anschluss (nicht RS485-2) des BMS verbinden.
   Weitere Akkus werden ebenfalls über ihren jeweiligen RS485-1 parallel angeschlossen.

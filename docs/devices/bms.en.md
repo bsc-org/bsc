@@ -148,7 +148,7 @@ Standard RJ45 patch cables cannot be used directly. Prepare individual conductor
 
 ### Sylcin {#sylcin}
 
-Multiple batteries can be connected via **Serial 2** on the BSC.
+#### Addressing {#adressierung_1}
 
 **Single BMS**
 
@@ -165,6 +165,8 @@ Set the DIP switches on the BMS consecutively upwards and assign the correspondi
 | 3rd BMS | `11000` | `4` |
 
 Continue this scheme for additional BMS.
+
+#### Connection and wiring {#anschluss-und-verkabelung}
 
 * Connect the BSC to the **RS485-1** port (not RS485-2) on the BMS.
   Additional batteries are also connected in parallel via their respective RS485-1 port.
