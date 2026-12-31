@@ -39,7 +39,7 @@ The table gives addresses needed for configuration. Values separated by `/` mean
 | **DALY Smart BMS** | | | | | |
 | BMS-*A | | | | | Single device extension (SDE) |
 | **Sylcin (e.g. Taico battery)** | | | | | |
-| [Sylcin](#sylcin) | | | 0 / 1 | 0 / 1 | |
+| [Sylcin](#sylcin) | | | 0 / 1 | 1 / 2 | |
 | **Pace (e.g. Gobel battery)** | | | | | |
 | GP-SR1-RN150 (test) | | | 0 / 0 | - | |
 | [GP-SR3-PC100](#pace-pc100200) | | | 2 / 2 | 2 / 2 | RS485B |
@@ -148,17 +148,31 @@ Standard RJ45 patch cables cannot be used directly. Prepare individual conductor
 
 ### Sylcin {#sylcin}
 
-Multiple batteries can connect through BSC Serial 2.
+Multiple batteries can be connected via **Serial 2** on the BSC.
 
-- Set consecutive DIP addresses starting at 1 without gaps. **0000 means address 1; 0001 means address 2.**
-- Connect to **RS485-1**, not RS485-2, on the BMS.
-- Connect each additional battery in parallel to its RS485-1 port.
-- RS485-1 uses pins **4 and 5**.
-- Terminate both ends of the RS485 bus with **120 ohms**.
-- Fit [this jumper](../hardware.md#j6-fur-den-regularen-betrieb) when using RJ45.
-- Select Sylcin BMS under Serial 2 and configure the number of packs (see Seplos diagrams).
+**Single BMS**
 
-Each pack should then appear: battery 1 → BMS(2), battery 2 → BMS(3), etc.
+Set `DIP = 00000` on the BMS and assign address `1` in the BSC.
+
+**Multiple BMS (multipack)**
+
+Set the DIP switches on the BMS consecutively upwards and assign the corresponding addresses in the BSC:
+
+| BMS | DIP setting on BMS | Address in BSC |
+|---|---|---|
+| 1st BMS | `10000` | `2` |
+| 2nd BMS | `01000` | `3` |
+| 3rd BMS | `11000` | `4` |
+
+Continue this scheme for additional BMS.
+
+* Connect the BSC to the **RS485-1** port (not RS485-2) on the BMS.
+  Additional batteries are also connected in parallel via their respective RS485-1 port.
+  An [RJ45 Y-adapter](https://www.reichelt.de/de/de/shop/produkt/rj45_port_doppler_2x_buchse_1x_stecker-307567) can be used for this purpose.
+  The adapter must pass all pins through 1:1; a splitter is not suitable.
+* The RS485-1 port on the BMS always uses pins 4 and 5.
+* Terminate the RS485 bus at both ends with a 120 Ω resistor.
+* With original BSC V2.x hardware, [jumper J6](../hardware.md#j6-fur-den-regularen-betrieb) must be fitted for the connection via the RJ45 port.
 
 ### JK Inverter {#jk-inverter}
 

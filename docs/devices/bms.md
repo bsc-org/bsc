@@ -45,7 +45,7 @@ In den Spalten „Adresse Singlepack" und „Adresse Multipack" sind die Adresse
 | **DALY Smart BMS** |
 | BMS-*A |  | |  |  |  Single device extension (SDE) |
 | **Sylcin (z.B. Taico Akku)** |
-| [Sylcin](#sylcin) |  |  | 0 / 1 | 0 / 1 |
+| [Sylcin](#sylcin) |  |  | 0 / 1 | 1 / 2 |
 | **Pace (z.B. Gobel Akku)** |
 | GP-SR1-RN150<br>(Test) |  | | 0 / 0 | - |
 | [GP-SR3-PC100](#pace-pc100200) |  | |  2 / 2 | 2 / 2 | RS485B |
@@ -179,18 +179,32 @@ Die Verbindung muss mit Einzeladern hergestellt werden.
 
 ### Sylcin
 
-Anschluss von mehreren Akkus über Serial 2 vom BSC ist möglich. 
+Der Anschluss mehrerer Akkus über **Serial 2** des BSC ist möglich.
 
-* Die Adressierung 1 aufwärts (ohne lücken) über die Dipschalter einstellen. Hierbei beachten, dass 0000 = Adresse 1, 0001 = Adresse 2 ist!
-* BSC mit der Schnittstelle RS485-1 (nicht RS485-2) verbinden. 
-* Jeder weitere Akku muss auch parallel an den jeweiligen RS485-1 angeklemmt werden. 
-* Beim RS485-1 wird immer Pin 4 und 5 verwendet. 
-* Beim RS485 Anfang und Ende des Bus mit einem 120Ohm Widerstand terminieren. 
-* Bei einer Kontaktierung über den RJ45 Anschluss muss [dieser](../hardware.md#j6-fur-den-regularen-betrieb) Jumper gesetzt werden
-* Einstellen des Sylcin BMS unter Serial 2
-* Anzahl der Packs in den Einstellungen festlegen (siehe Bilder Seplos BMS)
+**Einzelnes BMS**
 
-Danach ist jedes Pack im BSC zu finden. Akku 1 -> BMS(2), Akku 2 -> BMS(3), ... 
+Am BMS `DIP = 00000` einstellen und im BSC die Adresse `1` vergeben.
+
+**Mehrere BMS (Multipack)**
+
+Die DIP-Schalter am BMS fortlaufend aufwärts einstellen und im BSC die passenden Adressen vergeben:
+
+| BMS | DIP-Stellung am BMS | Adresse im BSC |
+|---|---|---|
+| 1. BMS | `10000` | `2` |
+| 2. BMS | `01000` | `3` |
+| 3. BMS | `11000` | `4` |
+
+Für weitere BMS das Schema entsprechend fortsetzen.
+
+* Den BSC mit dem **RS485-1**-Anschluss (nicht RS485-2) des BMS verbinden.
+  Weitere Akkus werden ebenfalls über ihren jeweiligen RS485-1 parallel angeschlossen.
+  Dafür kann z. B. folgender [RJ45-Y-Adapter](https://www.reichelt.de/de/de/shop/produkt/rj45_port_doppler_2x_buchse_1x_stecker-307567) verwendet werden.
+  Der Adapter muss alle Pins 1:1 durchschleifen; ein Splitter ist nicht geeignet.
+* Am RS485-1 des BMS werden immer die Pins 4 und 5 verwendet.
+* Den RS485-Bus an Anfang und Ende mit einem 120-Ω-Widerstand terminieren.
+* Bei der originalen BSC-V2.x-Hardware muss für die Verbindung über den RJ45-Anschluss [Jumper J6](../hardware.md#j6-fur-den-regularen-betrieb) gesetzt sein.
+
 
 ### JK Inverter
 
